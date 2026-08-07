@@ -6,11 +6,13 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "oxlint",
-    "preview": "vite preview"
+    "typecheck": "tsc -b --force",
+    "lint": "oxlint src",
+    "preview": "vite preview",
+    "fonts": "python3 scripts/fonts.py",
+    "og": "python3 scripts/og.py"
   },
   "dependencies": {
-    "framer-motion": "^12.42.2",
     "lucide-react": "^1.23.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7"

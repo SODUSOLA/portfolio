@@ -1,55 +1,38 @@
-import { motion } from "framer-motion";
+import Reveal from "@/components/ui/Reveal";
+import SectionHeader from "@/components/ui/SectionHeader";
 import { skillCategories } from "@/data/skills";
-import SkillBadge from "@/components/ui/SkillBadge";
 
 export default function Skills() {
   return (
-    <section id="skills" className="relative py-28 px-6 bg-surface/30 overflow-hidden">
-      <div className="absolute inset-0 grid-pattern opacity-20" />
+    <section id="stack" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:py-32 lg:px-8">
+      <SectionHeader number="03" eyebrow="Stack" title="What I work with">
+        Tools I&apos;ve shipped something real with — not a list of everything I&apos;ve read
+        the docs for.
+      </SectionHeader>
 
-      <div className="relative z-10 max-w-4xl mx-auto">
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-accent-blue/80 text-xs font-semibold tracking-widest uppercase mb-3"
-        >
-          Skills
-        </motion.p>
-
-        <motion.h2
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-12"
-        >
-          What I work with
-        </motion.h2>
-
-        <div className="grid sm:grid-cols-2 gap-8">
-          {skillCategories.map((group, i) => (
-            <motion.div
-              key={group.category}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.06 }}
-              className="bg-surface border border-white/[0.04] rounded-2xl p-5"
-            >
-              <p className="text-white/30 text-[10px] font-semibold tracking-[0.15em] uppercase mb-4">
-                {group.category}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {group.skills.map((skill, j) => (
-                  <SkillBadge key={skill} label={skill} index={j} />
+      <dl className="mt-14 border-t border-rule">
+        {skillCategories.map((group, i) => (
+          <Reveal
+            key={group.category}
+            index={i}
+            className="grid gap-3 border-b border-rule py-6 md:grid-cols-12 md:gap-12"
+          >
+            <dt className="label pt-1 text-ink-faint md:col-span-4">{group.category}</dt>
+            <dd className="md:col-span-8">
+              <ul className="flex flex-wrap gap-x-2 gap-y-2">
+                {group.skills.map((skill) => (
+                  <li
+                    key={skill}
+                    className="rounded-full border border-rule px-3 py-1.5 text-sm text-ink-muted transition-colors hover:border-accent hover:text-ink"
+                  >
+                    {skill}
+                  </li>
                 ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
+              </ul>
+            </dd>
+          </Reveal>
+        ))}
+      </dl>
     </section>
   );
 }

@@ -1,84 +1,64 @@
-import { useState, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { projects } from "@/data/projects";
-import ProjectCard from "@/components/ui/ProjectCard";
-
-const filters = ["All", "Full-Stack", "Backend", "Fintech", "AI", "Real-Time"];
+import { useMemo, useState } from "react";
+import { projectCategories, projects } from "@/data/projects";
+import ProjectRow from "@/components/ui/ProjectRow";
+import Reveal from "@/components/ui/Reveal";
+import SectionHeader from "@/components/ui/SectionHeader";
 
 export default function Projects() {
   const [active, setActive] = useState("All");
 
-  const filtered = useMemo(() => {
-    if (active === "All") return projects;
-    return projects.filter((p) => p.category.includes(active));
-  }, [active]);
+  const ordered = useMemo(
+    () => [...projects].sort((a, b) => Number(b.featured ?? false) - Number(a.featured ?? false)),
+    []
+  );
+
+  const filtered = useMemo(
+    () => (active === "All" ? ordered : ordered.filter((p) => p.category.includes(active))),
+    [active, ordered]
+  );
 
   return (
-    <section id="projects" className="relative py-28 px-6 bg-surface/30 overflow-hidden">
-      <div className="absolute inset-0 grid-pattern opacity-20" />
+    <section id="work" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:py-32 lg:px-8">
+      <SectionHeader number="02" eyebrow="Work" title="Selected projects">
+        Eight systems, mostly built solo. Each one is a link through to what the problem was,
+        what I actually did, and where it landed.
+      </SectionHeader>
 
-      <div className="relative z-10 max-w-6xl mx-auto">
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-accent-blue/80 text-xs font-semibold tracking-widest uppercase mb-3"
-        >
-          Work
-        </motion.p>
-
-        <motion.h2
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-8"
-        >
-          Featured Projects
-        </motion.h2>
-
-        {/* Filters */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.15 }}
-          className="flex flex-wrap gap-2 mb-10"
-        >
-          {filters.map((f) => (
+      <Reveal index={3} className="mt-12 flex flex-wrap gap-2">
+        {projectCategories.map((category) => {
+          const isActive = active === category;
+          return (
             <button
-              key={f}
-              onClick={() => setActive(f)}
-              className={`relative px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-300 ${
-                active === f
-                  ? "bg-accent-blue text-white shadow-[0_0_20px_rgba(59,130,246,0.2)]"
-                  : "bg-surface border border-white/[0.06] text-white/50 hover:text-white hover:border-white/20"
+              key={category}
+              type="button"
+              onClick={() => setActive(category)}
+              aria-pressed={isActive}
+              className={`label rounded-full border px-3.5 py-2 transition-colors ${
+                isActive
+                  ? "border-accent bg-accent text-accent-ink"
+                  : "border-rule text-ink-muted hover:border-rule-strong hover:text-ink"
               }`}
             >
-              {f}
+              {category}
             </button>
-          ))}
-        </motion.div>
+          );
+        })}
+      </Reveal>
 
-        {/* Project grid */}
-        <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <AnimatePresence mode="popLayout">
-            {filtered.map((project, i) => (
-              <motion.div
-                key={project.id}
-                layout
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.3, delay: i * 0.05 }}
-              >
-                <ProjectCard project={project} index={i} />
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+      {/* Keyed on the filter so the list cross-fades when the selection changes. */}
+      <div key={active} className="animate-fade-in mt-10 border-t border-rule">
+        {filtered.map((project, i) => (
+          <ProjectRow
+            key={project.id}
+            project={project}
+            number={String(i + 1).padStart(2, "0")}
+          />
+        ))}
       </div>
+
+      {filtered.length === 0 && (
+        <p className="py-16 text-center text-ink-faint">No projects in this category yet.</p>
+      )}
     </section>
   );
 }

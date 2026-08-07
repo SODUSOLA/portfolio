@@ -1,129 +1,152 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
-
-const links = [
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Journey", href: "#timeline" },
-  { label: "Contact", href: "#contact" },
-];
+import { useEffect, useState } from "react";
+import { Menu, Moon, Sun, X } from "lucide-react";
+import { Link } from "@/components/Router";
+import CommandPalette from "@/components/ui/CommandPalette";
+import { useRoute } from "@/lib/router";
+import { useTheme } from "@/lib/theme";
+import { navLinks, site } from "@/config/site";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const { theme, toggle } = useTheme();
+  const { pathname } = useRoute();
+  const onHome = pathname === "/";
 
   useEffect(() => {
     const onScroll = () => {
-      const scrollY = window.scrollY;
-      setScrolled(scrollY > 20);
-
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(docHeight > 0 ? (scrollY / docHeight) * 100 : 0);
-
-      const sections = links.map((l) => l.href.slice(1));
-      for (const id of sections.reverse()) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= 150) {
-          setActiveSection(id);
-          break;
-        }
-      }
+      setScrolled(window.scrollY > 12);
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0);
     };
-
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Highlight the section currently occupying the upper half of the viewport.
+  useEffect(() => {
+    if (!onHome) {
+      setActiveSection("");
+      return;
+    }
+    const ids = navLinks.map((link) => link.href.split("#")[1]);
+    const sections = ids
+      .map((id) => document.getElementById(id))
+      .filter((element): element is HTMLElement => element !== null);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (visible) setActiveSection(visible.target.id);
+      },
+      { rootMargin: "-20% 0px -70% 0px" }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [onHome]);
+
+  // A route change while the sheet is open should close it.
+  useEffect(() => setMenuOpen(false), [pathname]);
+
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "bg-background/80 backdrop-blur-xl border-b border-white/[0.04]"
-          : "bg-transparent"
+      className={`fixed inset-x-0 top-0 z-90 transition-colors duration-300 ${
+        scrolled || menuOpen
+          ? "border-b border-rule bg-paper/85 backdrop-blur-xl"
+          : "border-b border-transparent"
       }`}
     >
-      {/* Scroll progress bar */}
-      <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-white/[0.04]">
-        <div
-          className="h-full bg-accent-blue/60 transition-all duration-150"
-          style={{ width: `${scrollProgress}%` }}
-        />
-      </div>
+      <div
+        className="absolute inset-x-0 bottom-0 h-px origin-left bg-accent"
+        style={{ transform: `scaleX(${progress / 100})` }}
+        aria-hidden="true"
+      />
 
-      <nav className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        <a
-          href="#"
-          className="text-white font-semibold text-lg tracking-tight hover:text-accent-blue transition-colors"
+      <nav
+        aria-label="Primary"
+        className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-6 lg:px-8"
+      >
+        <Link
+          to="/"
+          className="shrink-0 font-serif text-xl tracking-tight text-ink transition-colors hover:text-accent"
         >
-          SO<span className="text-accent-blue">.</span>
-        </a>
+          <span className="hidden sm:inline">{site.name}</span>
+          <span className="sm:hidden">S. Odusola</span>
+        </Link>
 
-        {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-1">
-          {links.map((link) => {
-            const isActive = activeSection === link.href.slice(1);
+        <div className="hidden items-center gap-1 md:flex">
+          {navLinks.map((link) => {
+            const id = link.href.split("#")[1];
+            const isActive = onHome && activeSection === id;
             return (
-              <a
+              <Link
                 key={link.href}
-                href={link.href}
-                className={`relative px-4 py-2 text-sm rounded-lg transition-colors ${
-                  isActive
-                    ? "text-white"
-                    : "text-white/50 hover:text-white/80"
+                to={link.href}
+                aria-current={isActive ? "true" : undefined}
+                className={`label px-3 py-2 transition-colors ${
+                  isActive ? "text-accent" : "text-ink-muted hover:text-ink"
                 }`}
               >
                 {link.label}
-                {isActive && (
-                  <motion.span
-                    layoutId="nav-indicator"
-                    className="absolute inset-0 bg-white/[0.06] rounded-lg -z-10"
-                    transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
-                  />
-                )}
-              </a>
+              </Link>
             );
           })}
         </div>
 
-        {/* Mobile menu button */}
-        <button
-          className="md:hidden text-white/70 hover:text-white transition-colors"
-          onClick={() => setOpen(!open)}
-          aria-label="Toggle menu"
-        >
-          {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
+        <div className="flex items-center gap-2">
+          <CommandPalette />
+
+          <button
+            type="button"
+            onClick={toggle}
+            className="rounded-full border border-rule p-2 text-ink-muted transition-colors hover:border-rule-strong hover:text-ink"
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+          >
+            {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            className="rounded-full border border-rule p-2 text-ink-muted transition-colors hover:text-ink md:hidden"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <X className="size-4" /> : <Menu className="size-4" />}
+          </button>
+        </div>
       </nav>
 
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="md:hidden bg-background/95 backdrop-blur-xl border-t border-white/[0.04] overflow-hidden"
-          >
-            <div className="px-6 py-4 flex flex-col gap-2">
-              {links.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="text-white/60 hover:text-white text-sm py-2 transition-colors"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/*
+        grid-template-rows 0fr -> 1fr animates to the sheet's natural height
+        without measuring it, and collapses cleanly on close.
+      */}
+      <div
+        className={`grid overflow-hidden transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden ${
+          menuOpen ? "grid-rows-[1fr] border-t border-rule" : "grid-rows-[0fr]"
+        }`}
+      >
+        <div className="min-h-0">
+          <div className="flex flex-col px-6 py-4" inert={!menuOpen}>
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                to={link.href}
+                onClick={() => setMenuOpen(false)}
+                className="border-b border-rule py-4 font-serif text-3xl text-ink last:border-b-0"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
     </header>
   );
 }
