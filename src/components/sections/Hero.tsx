@@ -1,146 +1,80 @@
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import { ArrowRight, Download, Mail, ChevronDown } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
+import { Link } from "@/components/Router";
+import Reveal from "@/components/ui/Reveal";
+import MetaGrid from "@/components/ui/MetaGrid";
+import { site } from "@/config/site";
+import { projects } from "@/data/projects";
 
-const roles = [
-  "Fullstack Software Engineer",
-  "Data Science Student",
-  "ML Engineer in Training",
+const index = [
+  { label: "Focus", value: "Backend & infrastructure" },
+  { label: "Shipped", value: `${projects.length} projects` },
+  { label: "Based in", value: site.location },
+  { label: "Studying", value: "B.Sc. Data Science, UNILAG" },
 ];
 
 export default function Hero() {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [displayText, setDisplayText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    const currentRole = roles[roleIndex];
-    let timeout: ReturnType<typeof setTimeout>;
-
-    if (!isDeleting && displayText === currentRole) {
-      timeout = setTimeout(() => setIsDeleting(true), 2000);
-    } else if (isDeleting && displayText === "") {
-      setIsDeleting(false);
-      setRoleIndex((i) => (i + 1) % roles.length);
-    } else {
-      timeout = setTimeout(
-        () => {
-          setDisplayText(
-            isDeleting
-              ? currentRole.slice(0, displayText.length - 1)
-              : currentRole.slice(0, displayText.length + 1)
-          );
-        },
-        isDeleting ? 40 : 80
-      );
-    }
-
-    return () => clearTimeout(timeout);
-  }, [displayText, isDeleting, roleIndex]);
-
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background">
-      {/* Grid pattern overlay */}
-      <div className="absolute inset-0 grid-pattern opacity-40" />
-
-      {/* Ambient glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-accent-blue/8 rounded-full blur-[150px] pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-accent-violet/8 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute top-1/3 right-1/3 w-[300px] h-[300px] bg-accent-emerald/5 rounded-full blur-[100px] pointer-events-none" />
-
-      <div className="relative z-10 max-w-3xl mx-auto text-center px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 bg-white/[0.03] border border-white/[0.06] rounded-full px-4 py-1.5 mb-6"
-        >
-          <span className="w-2 h-2 rounded-full bg-accent-emerald animate-pulse" />
-          <span className="text-white/50 text-xs font-medium tracking-wide">
-            Lagos, Nigeria
+    <section className="mx-auto max-w-6xl px-6 pt-32 pb-8 sm:pt-40 lg:px-8">
+      {/* Masthead rule */}
+      <Reveal className="label flex items-center justify-between border-b border-rule pb-3 text-ink-faint">
+        <span className="flex items-center gap-2">
+          <span className="relative flex size-1.5">
+            <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60" />
+            <span className="relative inline-flex size-1.5 rounded-full bg-accent" />
           </span>
-        </motion.div>
+          Open to backend roles
+        </span>
+        <span className="hidden sm:inline">{site.location}</span>
+      </Reveal>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-5xl sm:text-7xl font-bold tracking-tight mb-6"
-        >
-          <span className="gradient-text">Oluwasemilore</span>
-          <span className="text-white block sm:inline"> Odusola</span>
-        </motion.h1>
+      <Reveal as="h1" index={1} className="mt-10 font-serif text-display text-ink sm:mt-14">
+        Oluwasemilore
+        <span className="block text-ink-muted italic">Odusola</span>
+      </Reveal>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="h-8 flex items-center justify-center mb-6"
-        >
-          <span className="text-lg sm:text-xl text-white/60 font-medium">
-            {displayText}
-            <span className="inline-block w-[2px] h-5 ml-0.5 bg-accent-blue animate-pulse" />
-          </span>
-        </motion.div>
+      <div className="mt-12 grid gap-8 border-t border-rule pt-8 sm:mt-16 md:grid-cols-12 md:gap-12">
+        <Reveal as="p" index={2} className="label pt-1.5 text-accent md:col-span-4">
+          {site.role}
+        </Reveal>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="text-white/50 text-base sm:text-lg leading-relaxed max-w-xl mx-auto mb-10"
-        >
-          I build scalable systems that hold up under real conditions &mdash; payment
-          middleware that can&apos;t lose a transaction, auth that can&apos;t leak a
-          session, queues that can&apos;t drop a job.
-        </motion.p>
+        <Reveal index={3} className="md:col-span-8">
+          <p className="text-lede text-balance text-ink-muted">{site.tagline}</p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="flex flex-wrap items-center justify-center gap-3"
-        >
-          <a
-            href="#projects"
-            className="group inline-flex items-center gap-2 bg-accent-blue text-white px-6 py-3 rounded-xl font-medium text-sm hover:bg-accent-blue/90 transition-all duration-300 glow"
-          >
-            View Projects
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </a>
-          <a
-            href="/resume.pdf"
-            download
-            className="inline-flex items-center gap-2 bg-surface border border-white/[0.08] text-white/80 px-6 py-3 rounded-xl font-medium text-sm hover:bg-white/[0.04] hover:text-white transition-all duration-300"
-          >
-            <Download className="w-4 h-4" />
-            Resume
-          </a>
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-2 text-white/50 px-6 py-3 rounded-xl font-medium text-sm hover:text-white transition-colors"
-          >
-            <Mail className="w-4 h-4" />
-            Contact
-          </a>
-        </motion.div>
+          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <Link
+              to="/#work"
+              className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-ink transition-transform duration-300 hover:-translate-y-0.5"
+            >
+              View the work
+              <ArrowDown className="size-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+            </Link>
+
+            <a
+              href={`mailto:${site.email}`}
+              className="link-underline inline-flex items-center gap-1.5 text-sm font-medium text-ink"
+            >
+              {site.email}
+              <ArrowUpRight className="size-3.5 text-ink-faint" />
+            </a>
+
+            {site.resumeUrl && (
+              <a
+                href={site.resumeUrl}
+                download
+                className="link-underline inline-flex items-center gap-1.5 text-sm font-medium text-ink"
+              >
+                <Download className="size-3.5 text-ink-faint" />
+                Resume
+              </a>
+            )}
+          </div>
+        </Reveal>
       </div>
 
-      {/* Scroll indicator */}
-      <motion.a
-        href="#about"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 0.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/30 hover:text-white/60 transition-colors"
-      >
-        <span className="text-[10px] font-medium tracking-widest uppercase">Scroll</span>
-        <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-        >
-          <ChevronDown className="w-4 h-4" />
-        </motion.div>
-      </motion.a>
+      {/* Index strip — the "contents" line of the front page. */}
+      <Reveal index={4} className="mt-16 sm:mt-20">
+        <MetaGrid items={index} columns={4} />
+      </Reveal>
     </section>
   );
 }
