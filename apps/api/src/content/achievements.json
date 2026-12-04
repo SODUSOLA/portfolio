@@ -1,0 +1,30 @@
+[
+  {
+    "id": "nomba-devcareer-2026",
+    "title": "Nomba x DevCareer Hackathon 2026 (Infrastructure Track)",
+    "issuer": "Nomba x DevCareer",
+    "year": 2026,
+    "description": "Backend engineer on Team KR38S, building AEGIS, a multi-tenant subscription billing engine on the Nomba API."
+  },
+  {
+    "id": "kingdomhack-stage-3",
+    "title": "KingdomHack, Stage 3",
+    "issuer": "KingdomHack",
+    "year": 2026,
+    "description": "Reached Stage 3 with HaloCity, a real-time, three-role smart-city incident management system."
+  },
+  {
+    "id": "wema-hackaholics-2025",
+    "title": "WEMA Hackaholics Hackathon",
+    "issuer": "WEMA Hackaholics",
+    "year": 2025,
+    "description": "Sole backend developer on InstaPay, a shadow-balance system for NIBSS instant-payment delays."
+  },
+  {
+    "id": "techcrush-capstone",
+    "title": "TechCrush Backend Capstone",
+    "issuer": "TechCrush",
+    "year": 2025,
+    "description": "Delivered SplitSmart, a 13-endpoint group-expense API with an automatic settlement engine, as the programme capstone."
+  }
+]

@@ -1,0 +1,70 @@
+[
+  {
+    "category": "Languages",
+    "skills": ["Python", "TypeScript", "JavaScript", "Java", "SQL", "Bash", "R"]
+  },
+  {
+    "category": "Backend",
+    "skills": [
+      "Node.js",
+      "Express",
+      "FastAPI",
+      "Flask",
+      "Spring Boot",
+      "REST API design",
+      "JWT auth",
+      "Prisma",
+      "Drizzle ORM"
+    ],
+    "tracks": ["backend"]
+  },
+  {
+    "category": "Databases",
+    "skills": ["PostgreSQL", "MySQL", "MongoDB", "Redis", "PgBouncer"]
+  },
+  {
+    "category": "Infrastructure & DevOps",
+    "skills": ["Docker", "Docker Compose", "NGINX", "Linux", "CI/CD", "Coolify", "Git/GitHub"],
+    "tracks": ["backend"]
+  },
+  {
+    "category": "Reliability",
+    "skills": [
+      "BullMQ queues",
+      "Retry & backoff",
+      "Audit logging",
+      "Rate limiting",
+      "Winston logging",
+      "Webhooks (HMAC)"
+    ],
+    "tracks": ["backend"]
+  },
+  {
+    "category": "Cloud & Deployment",
+    "skills": ["Hetzner", "Cloudflare (DNS, WAF, R2)", "Railway", "Render", "Vercel"],
+    "tracks": ["backend"]
+  },
+  {
+    "category": "Data & ML",
+    "skills": [
+      "Pandas",
+      "NumPy",
+      "Scikit-learn",
+      "Prophet",
+      "Jupyter",
+      "BeautifulSoup",
+      "Streamlit",
+      "Gemini API"
+    ],
+    "tracks": ["data"]
+  },
+  {
+    "category": "Visualisation",
+    "skills": ["Matplotlib", "Seaborn", "Plotly", "Tableau", "Excel"],
+    "tracks": ["data"]
+  },
+  {
+    "category": "Frontend (working familiarity)",
+    "skills": ["React", "Tailwind CSS", "Vite", "HTML & CSS"]
+  }
+]

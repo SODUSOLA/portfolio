@@ -1,0 +1,43 @@
+{
+  "name": "Oluwasemilore Odusola",
+  "preferredName": "Oluwasemilore",
+  "headline": "TODO: headline (the CVs disagree, see review table)",
+  "tagline": "Software engineer building reliable backend systems, with a data science foundation.",
+  "taglines": {
+    "backend": "Software engineer building reliable backend systems: APIs, queues and infrastructure that keep working.",
+    "dataScience": "Data science student turning messy data into clear analysis, with Python, Pandas and visualisation."
+  },
+  "shortBio": "Software engineer with 3+ years building and deploying production systems in Python, Java and TypeScript, with a focus on infrastructure, automation and reliability. B.Sc. Data Science student at the University of Lagos.",
+  "bio": [
+    "I am a software engineer focused on infrastructure, automation and reliability. I work mostly in Python, Java and TypeScript, and I like systems that keep working when things go wrong: containerised multi-service stacks, CI/CD, async job pipelines with retry and backoff, and structured logging with audit trails.",
+    "I am studying B.Sc. Data Science at the University of Lagos (expected 2028), so this portfolio covers both backend engineering and data work."
+  ],
+  "location": "Lagos, Nigeria",
+  "email": "odusolasemilore@gmail.com",
+  "resumes": {
+    "backend": {
+      "label": "Backend Engineering CV",
+      "url": "/resumes/daniel-odusola-backend.pdf"
+    },
+    "dataScience": {
+      "label": "Data Science CV",
+      "url": "/resumes/daniel-odusola-data-science.pdf"
+    }
+  },
+  "links": {
+    "github": "https://github.com/SODUSOLA",
+    "linkedin": "https://linkedin.com/in/oluwasemilore-dev"
+  },
+  "tags": [],
+  "techChips": [],
+  "interests": [],
+  "socials": [
+    { "label": "GitHub", "url": "https://github.com/SODUSOLA", "icon": "github" },
+    { "label": "LinkedIn", "url": "https://linkedin.com/in/oluwasemilore-dev", "icon": "linkedin" }
+  ],
+  "education": {
+    "school": "University of Lagos",
+    "degree": "B.Sc. Data Science",
+    "period": "Expected 2028"
+  }
+}

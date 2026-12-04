@@ -1,0 +1,56 @@
+[
+  {
+    "id": "certified-nomba-developer",
+    "title": "Certified Nomba Developer",
+    "issuer": "Nomba",
+    "year": 2026,
+    "description": "Certificate of completion, earned through the Nomba x DevCareer Hackathon 2026. Issued June 28, 2026.",
+    "credentialId": "NMB-2026-WQM1G0",
+    "image": "/certificates/nomba-certified-developer.png",
+    "tracks": ["backend"]
+  },
+  {
+    "id": "nestle-resilience-elearning",
+    "title": "Nestlé E-learning 2026: Resilience",
+    "issuer": "Nestlé (Nesternship)",
+    "year": 2026,
+    "description": "Certificate of completion for the Nestlé E-learning 2026 | Resilience course, part of the Nestlé needs YOUth programme.",
+    "image": "/certificates/nestle-resilience.png"
+  },
+  {
+    "id": "gcp-ml-apis-skill-badge",
+    "title": "Use Machine Learning APIs on Google Cloud",
+    "issuer": "Google Cloud",
+    "description": "Skill badge (Intermediate), Machine Learning & AI.",
+    "image": "/certificates/gcp-ml-apis-skill-badge.png",
+    "tracks": ["data"]
+  },
+  {
+    "id": "techiversity-backend-engineering",
+    "title": "Backend Engineering",
+    "issuer": "Techiversity",
+    "year": 2026,
+    "description": "Programme certificate, 2026.",
+    "tracks": ["backend"]
+  },
+  {
+    "id": "techcrush-backend-engineering",
+    "title": "Backend Development",
+    "issuer": "TechCrush",
+    "year": 2025,
+    "description": "Certificate of completion for the TechCrush 15-week Bootcamp Scholarship (Beginners) programme in Backend Development. Programme completed June 28, 2025; issued July 5, 2025.",
+    "credentialId": "TEC-1D1719FC",
+    "image": "/certificates/techcrush-backend.png",
+    "tracks": ["backend"]
+  },
+  {
+    "id": "new-horizons-python",
+    "title": "Python Programming",
+    "issuer": "New Horizons",
+    "year": 2024,
+    "description": "Certificate of completion, February 2024.",
+    "credentialId": "NHN 63329",
+    "image": "/certificates/new-horizons-python.png",
+    "tracks": ["data"]
+  }
+]
