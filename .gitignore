@@ -9,7 +9,7 @@ coverage
 .env.*
 !.env.example
 
-# Confidential: stays on this machine (see apps/api/src/content.live.test.ts)
+# Confidential: stays on this machine
 confidential-words.local.txt
 
 .DS_Store
