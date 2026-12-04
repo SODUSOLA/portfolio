@@ -1,0 +1,331 @@
+[
+  {
+    "version": "Unreleased",
+    "added": [
+      "Weekly public data science post series",
+      "Master's in Data Science abroad, with scholarship search underway"
+    ],
+    "changed": ["Started 300L Data Science at UNILAG while holding a leadership role"]
+  },
+  {
+    "version": "6.1.0",
+    "date": "2026-11",
+    "title": "AssetTrack",
+    "added": [
+      "Tamper-evident audit system for LASRRA Engineering",
+      "Database-level protection: PostgreSQL itself rejects UPDATE, DELETE and TRUNCATE on audit tables, so records cannot be altered or erased, even by application code",
+      "Append-only audit trail recording who did what and when",
+      "Schema design built around traceability and accountability"
+    ],
+    "changed": [
+      "Learned to enforce data integrity in the database rather than relying on application logic"
+    ],
+    "tracks": ["backend"]
+  },
+  {
+    "version": "6.0.0",
+    "date": "2026-09",
+    "title": "Software Developer (SIWES), LASRRA",
+    "added": [
+      "Internal tools that automated record handling, including resident-record lookup and media processing",
+      "A utility that re-keyed staff photo records across two ID systems",
+      "Analytics training",
+      "Worked with real government records and legacy data formats",
+      "Documented tools so other staff could use them"
+    ],
+    "changed": [
+      "Learned to build around messy, real-world data and existing workflows",
+      "Learned to work within an institution's processes and constraints"
+    ],
+    "tracks": ["backend"]
+  },
+  {
+    "version": "5.2.0",
+    "date": "2026",
+    "title": "Guestla AI (MyGuestly)",
+    "added": [
+      "Transactional email for account and guest-related events",
+      "Caching to reduce repeated database work and speed up responses",
+      "Background queues for slow or retry-prone jobs",
+      "Auth hardening to secure sign-in and protect user accounts",
+      "Collaboration with developers, product designers and product managers"
+    ],
+    "changed": [
+      "Learned how to keep a backend fast and reliable under load",
+      "Learned to work from shared product requirements in a cross-functional team",
+      "Learned to review and improve security on an existing backend"
+    ]
+  },
+  {
+    "version": "5.1.0",
+    "date": "2026-07",
+    "title": "Renewly",
+    "added": [
+      "Email reminders sent before documents expire",
+      "A dashboard grouping documents as expired, expiring soon or valid",
+      "Tracking for documents such as licences, insurance and permits",
+      "Scheduled background jobs to trigger reminders on time"
+    ],
+    "changed": [
+      "Learned to build reliable scheduled reminders",
+      "Learned to design a dashboard that shows urgency at a glance"
+    ],
+    "tracks": ["backend"]
+  },
+  {
+    "version": "5.0.0",
+    "date": "2026-07",
+    "title": "Head of Engineering",
+    "added": [
+      "Sole engineer on a digital healthcare platform: design, backend, frontend and deployment",
+      "Node.js/TypeScript modular monolith with PostgreSQL, Redis, background jobs, role-based access and audit logging",
+      "Role-based views for the different people who use the platform",
+      "Sprint planning and progress tracking in Notion"
+    ],
+    "changed": [
+      "Took ownership of architecture, scope and delivery decisions",
+      "Learned to balance speed of delivery against long-term maintainability"
+    ],
+    "tracks": ["backend"]
+  },
+  {
+    "version": "4.4.1",
+    "date": "2026-06-28",
+    "title": "Certified Nomba Developer",
+    "added": [
+      "Certificate from Nomba",
+      "Completed Nomba's sprint developer course",
+      "Completed the pre-hackathon activity required to qualify for certification",
+      "Learned the Nomba API ecosystem: payments, transfers and webhooks",
+      "Studied authentication, sandbox testing and going live with the API",
+      "Applied the training directly in the hackathon build (AEGIS)"
+    ],
+    "tracks": ["backend"]
+  },
+  {
+    "version": "4.4.0",
+    "date": "2026-06",
+    "title": "AEGIS",
+    "added": [
+      "Subscription billing engine on the Nomba API (Nomba x DevCareer Hackathon, Team KR38S)",
+      "6-state subscription lifecycle",
+      "3-step dunning flow for failed payments",
+      "Deduplicated webhooks, so repeated events never double-charge or double-update",
+      "Multi-tenant design, so many businesses can run billing on one platform"
+    ],
+    "changed": ["Learned idempotency and safe webhook handling in a payments context"],
+    "tracks": ["backend"]
+  },
+  {
+    "version": "4.3.0",
+    "date": "2026-06",
+    "title": "HaloCity",
+    "added": [
+      "Real-time, three-role smart-city incident management",
+      "Live updates as incidents are reported, assigned and resolved",
+      "Role-based access across the three user types",
+      "Reached Stage 3 at KingdomHack"
+    ],
+    "changed": ["Learned real-time system design and role-based workflows"],
+    "tracks": ["backend"]
+  },
+  {
+    "version": "4.2.2",
+    "date": "2026",
+    "title": "Resilience certificate",
+    "added": [
+      "Nestlé E-learning 2026: Resilience",
+      "Completed about ten problem-solving challenges and brain teasers",
+      "Practised breaking problems into smaller parts",
+      "Practised structured, logical thinking under pressure",
+      "Practised looking at a problem from more than one angle",
+      "Practised staying calm and adaptable when a first approach fails"
+    ]
+  },
+  {
+    "version": "4.2.1",
+    "date": "2026",
+    "title": "Backend Engineering programme (Techiversity)",
+    "added": [
+      "Techiversity Backend Engineering programme (in progress)",
+      "Version control with Git: branching, merging and collaboration workflows",
+      "Deployment strategies for taking projects from local to live",
+      "DevOps fundamentals: environments, automation and release practices",
+      "Deploying projects to a private server",
+      "Writing command-line tools and scripts on a private server",
+      "Linux server basics and shell usage",
+      "Environment configuration and secrets handling",
+      "Process management and keeping services running",
+      "Basic monitoring, logs and troubleshooting"
+    ],
+    "changed": [
+      "Moved from building backends locally to running and maintaining them in production"
+    ],
+    "tracks": ["backend"]
+  },
+  {
+    "version": "4.2.0",
+    "date": "2026",
+    "title": "Machine Learning Trainee, FlexiSAF",
+    "added": [
+      "Python for data work",
+      "Exploratory data analysis with Pandas and NumPy",
+      "Data visualisation with Matplotlib",
+      "Data cleaning and preprocessing",
+      "Feature engineering basics",
+      "Supervised learning: regression and classification",
+      "Model training, evaluation and validation",
+      "Overfitting and underfitting, and how to reduce them"
+    ],
+    "changed": ["Learned the full workflow from raw data to a trained, evaluated model"],
+    "tracks": ["data"]
+  },
+  {
+    "version": "4.1.0",
+    "date": "2026-02",
+    "title": "AI Job Market EDA",
+    "added": [
+      "Exploratory analysis of AI job market data",
+      "Cleaned and structured raw listings for analysis",
+      "Examined trends in demand for roles and skills",
+      "Visualised the findings",
+      "Summarised insights in a written report"
+    ],
+    "tracks": ["data"]
+  },
+  {
+    "version": "4.0.0",
+    "date": "2025",
+    "title": "Backend Developer, House 56 Hotel",
+    "added": [
+      "Hotel management system covering booking, ordering, ledger and audit trails",
+      "14+ REST endpoints",
+      "Booking logic that prevents conflicting reservations",
+      "Ordering flow for hotel services",
+      "Ledger tracking for money in and out",
+      "Audit trails for sensitive actions",
+      "Database schema design for hotel operations",
+      "API documentation for the client"
+    ],
+    "changed": ["Learned to deliver a full backend against a client's business rules"],
+    "tracks": ["backend"]
+  },
+  {
+    "version": "3.2.0",
+    "date": "2025",
+    "title": "InstaPay, WEMA Hackaholics",
+    "added": [
+      "Sole backend developer on a shadow-balance system for NIBSS instant-payment delays",
+      "Balance logic that keeps users informed while transfers are pending",
+      "Reconciliation between pending and confirmed transactions",
+      "Backend APIs built within hackathon time limits"
+    ]
+  },
+  {
+    "version": "3.1.0",
+    "date": "2025-08",
+    "title": "InsightFlow",
+    "added": [
+      "AI-assisted BI dashboard",
+      "CSV and Excel uploads",
+      "Automatic data cleaning",
+      "10+ chart types",
+      "Gemini-generated insights from uploaded data",
+      "Backend APIs for processing and serving analysis results"
+    ],
+    "changed": ["Learned to combine data processing with LLM-generated insights"],
+    "tracks": ["data"]
+  },
+  {
+    "version": "3.0.1",
+    "date": "2025-07-05",
+    "title": "TechCrush certificate",
+    "added": [
+      "Backend Development, 15-week bootcamp scholarship programme",
+      "REST API design and implementation",
+      "Database design and querying",
+      "Authentication and authorisation basics",
+      "Git and collaborative workflows",
+      "Weekly assignments and a capstone project"
+    ],
+    "tracks": ["backend"]
+  },
+  {
+    "version": "3.0.0",
+    "date": "2025",
+    "title": "Backend Engineering Trainee, TechCrush",
+    "added": [
+      "SplitSmart capstone: a 13-endpoint group expense API with automatic settlement",
+      "Logic that works out who owes whom and settles balances",
+      "Validation and error handling across endpoints",
+      "Documented API for other developers"
+    ],
+    "changed": ["Moved from tutorials to building a complete backend project"],
+    "tracks": ["backend"]
+  },
+  {
+    "version": "2.0.0",
+    "date": "2024-09",
+    "title": "Data Analytics Intern, Lagos State Ministry of Innovation, Science & Technology",
+    "added": [
+      "Data collection, cleaning, interpretation and reports",
+      "Excel and Google Sheets: cleaning, pivot tables and quick reports",
+      "SQL: querying, joining and aggregating records",
+      "Python (Pandas, NumPy): cleaning and exploring messy datasets",
+      "Data visualisation: charts that communicate findings clearly",
+      "BI dashboards for non-technical stakeholders",
+      "Statistics fundamentals: descriptive statistics, distributions, correlation and basic hypothesis testing",
+      "Survey and field data collection tools",
+      "Data validation: duplicates, missing values and inconsistent formats",
+      "Report writing for decision-makers"
+    ],
+    "changed": ["Learned to turn raw data into findings that people can act on"],
+    "tracks": ["data"]
+  },
+  {
+    "version": "1.1.0",
+    "date": "2024",
+    "title": "B.Sc. Data Science, University of Lagos",
+    "added": [
+      "Started the degree at the University of Lagos",
+      "Foundations in statistics, computing and modelling",
+      "Mathematics for data science",
+      "Programming and problem-solving coursework"
+    ]
+  },
+  {
+    "version": "1.0.1",
+    "date": "2024-02",
+    "title": "Python Programming certificate",
+    "added": [
+      "New Horizons",
+      "Python syntax, data types and control flow",
+      "Functions, modules and file handling",
+      "Object-oriented programming basics",
+      "Error handling and debugging"
+    ],
+    "tracks": ["data"]
+  },
+  {
+    "version": "1.0.0",
+    "date": "2023",
+    "title": "Freelance Automation Developer",
+    "added": [
+      "ExpenseParser for two clients: raw expense text to structured Excel records, deployed on Render",
+      "Text parsing logic that extracts amounts, dates and categories",
+      "Excel output the clients could use directly",
+      "First deployed project with real users"
+    ],
+    "changed": ["Learned to turn a client's manual task into an automated tool"]
+  },
+  {
+    "version": "0.1.0",
+    "date": "2023-07",
+    "title": "Initial Commit",
+    "added": [
+      "First lines of code and first scripts",
+      "GitHub account (github.com/SODUSOLA)",
+      "The decision to build a career in software"
+    ]
+  }
+]

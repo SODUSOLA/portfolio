@@ -1,0 +1,89 @@
+[
+  {
+    "id": "lasrra-siwes",
+    "role": "Software Developer, Student Industrial Work Experience Scheme",
+    "org": "Lagos State Residents Registration Agency (LASRRA)",
+    "start": "2026-09",
+    "end": "2026-11",
+    "bullets": [
+      "Built Python internal tools that automated manual record-handling, including a resident-record lookup and media-processing utility integrated with an internal gateway API.",
+      "Designed and developed an audit system for the Engineering unit (Python backend, React frontend) tracking complaints, device assignment, repairs and returns, with monthly spend reports.",
+      "Wrote a Python batch utility to re-key and rename staff photo records across two identifier systems, replacing a repetitive manual process.",
+      "Worked with large API-sourced datasets for data mining and completed an analytics training programme covering Python, Excel, data cleaning and visualisation."
+    ],
+    "tracks": ["backend"]
+  },
+  {
+    "id": "healthcare-platform",
+    "role": "Head of Engineering",
+    "org": "Nigerian Health Tech Company",
+    "start": "2026-07",
+    "end": null,
+    "bullets": [
+      "Sole engineer on a digital healthcare platform, owning system and database design, backend, frontend and deployment.",
+      "Designed a modular monolith in Node.js and TypeScript with PostgreSQL and Redis, using queue-based background jobs, role-based access control and append-only audit logging.",
+      "Delivered work through a dependency-ordered sprint plan with enforced module boundaries."
+    ],
+    "tracks": ["backend"]
+  },
+  {
+    "id": "flexisaf-ml",
+    "role": "Machine Learning Trainee",
+    "org": "FlexiSAF",
+    "start": "2026",
+    "end": "2026",
+    "bullets": [
+      "Completed structured ML training covering Python, data visualisation with Matplotlib, and exploratory data analysis with Pandas and NumPy.",
+      "Performed statistical analysis on real datasets: mean, median, standard deviation and feature correlations.",
+      "Worked toward a capstone spanning GPA prediction, NLP-based transcript generation and an LLM-powered AI quiz generator."
+    ],
+    "tracks": ["data"]
+  },
+  {
+    "id": "house-56-hotel",
+    "role": "Backend Developer",
+    "org": "House 56 Hotel",
+    "start": "2025",
+    "end": null,
+    "bullets": [
+      "Delivering a hotel management system that digitises operations end-to-end: room booking, in-house ordering, ledger management and audit trails.",
+      "Designed and built 14+ REST API endpoints covering reservations, guest management, ordering workflows and financial reconciliation, replacing manual record-keeping."
+    ],
+    "tracks": ["backend"]
+  },
+  {
+    "id": "techcrush-trainee",
+    "role": "Backend Engineering Trainee",
+    "org": "TechCrush",
+    "start": "2025",
+    "end": "2025",
+    "bullets": [
+      "Completed a structured backend programme: Node.js, Express, MongoDB, PostgreSQL, JWT auth, REST API design, Git and Swagger documentation.",
+      "Delivered SplitSmart, a group expense API, as capstone, and took part in code reviews, peer debugging and sprint-style delivery."
+    ],
+    "tracks": ["backend"]
+  },
+  {
+    "id": "lagos-ministry-data-intern",
+    "role": "Data Analytics Intern",
+    "org": "Lagos State Ministry of Innovation, Science & Technology",
+    "start": "2024-09",
+    "end": "2024-12",
+    "bullets": [
+      "Completed hands-on data analytics training in a government technology environment, applying analytical techniques to real institutional datasets.",
+      "Produced data reports and analytical outputs, building practical skills in data collection, cleaning and interpretation."
+    ],
+    "tracks": ["data"]
+  },
+  {
+    "id": "freelance-automation",
+    "role": "Freelance Automation Developer",
+    "org": "Independent Clients",
+    "start": "2023",
+    "end": "2024",
+    "bullets": [
+      "Built ExpenseParser for two clients: a Python and Streamlit tool (deployed on Render) that parses raw text expense logs into structured Excel records with auto-calculated totals.",
+      "Automated ledger entry with Pandas and OpenPyXL, giving clients clean, auditable records without accounting software."
+    ]
+  }
+]

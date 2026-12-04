@@ -1,0 +1,314 @@
+[
+  {
+    "slug": "healthcare-platform",
+    "title": "Digital Healthcare Platform",
+    "summary": "A digital healthcare platform",
+    "problem": "Building a dependable, auditable digital healthcare platform from the ground up.",
+    "role": "Sole engineer and technical owner: system and database design, backend, frontend and deployment. A modular monolith on Node.js and TypeScript with PostgreSQL and Redis, queue-based background jobs, role-based access control and append-only audit logging, delivered through a dependency-ordered sprint plan with enforced module boundaries.",
+    "outcome": "Owned end to end, from system and database design through to deployment.",
+    "status": "in-progress",
+    "stack": ["Node.js", "TypeScript", "PostgreSQL", "Redis"],
+    "links": {},
+    "startedAt": "2026-07",
+    "tracks": ["backend"],
+    "featured": true,
+    "featuredOrder": {
+      "backend": 1
+    }
+  },
+  {
+    "slug": "aegis",
+    "title": "AEGIS",
+    "summary": "Subscription reliability layer for Nomba-powered businesses",
+    "problem": "Subscription businesses building on Nomba have no billing layer between payment processing and recurring revenue, so every merchant rebuilds plan management, dunning and webhook reliability from scratch.",
+    "role": "Backend engineer on Team KR38S. Built a multi-tenant billing engine with a 6-state lifecycle (Trialing, Active, Past Due, Suspended, Cancelled, Expired), a 3-step dunning engine with exponential backoff over Nomba's tokenized card API, deduplicated webhook ingestion with reconciliation, HMAC-SHA256-signed outbound webhooks with retry, prorated billing and database-level tenant isolation.",
+    "outcome": "Built for the Nomba x DevCareer Hackathon 2026 (Infrastructure Track), which also earned the Certified Nomba Developer certification.",
+    "status": "hackathon-build",
+    "stack": [
+      "Node.js",
+      "Express",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma",
+      "Redis",
+      "BullMQ",
+      "Docker"
+    ],
+    "links": {
+      "github": "https://github.com/SODUSOLA/AEGIS"
+    },
+    "startedAt": "2026-06",
+    "tracks": ["backend"],
+    "featured": true,
+    "featuredOrder": {
+      "backend": 2
+    },
+    "diagram": {
+      "nodes": [
+        {
+          "id": "merchant",
+          "label": "Merchant app",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "api",
+          "label": "AEGIS API (API-key auth)",
+          "x": 260,
+          "y": 0
+        },
+        {
+          "id": "db",
+          "label": "PostgreSQL (tenant-isolated)",
+          "x": 520,
+          "y": -90
+        },
+        {
+          "id": "dunning",
+          "label": "BullMQ dunning (3 steps, backoff)",
+          "x": 520,
+          "y": 90
+        },
+        {
+          "id": "nomba",
+          "label": "Nomba API",
+          "x": 780,
+          "y": 90
+        },
+        {
+          "id": "webhooks",
+          "label": "Signed webhooks (HMAC-SHA256)",
+          "x": 260,
+          "y": 200
+        }
+      ],
+      "edges": [
+        {
+          "from": "merchant",
+          "to": "api"
+        },
+        {
+          "from": "api",
+          "to": "db"
+        },
+        {
+          "from": "api",
+          "to": "dunning"
+        },
+        {
+          "from": "dunning",
+          "to": "nomba"
+        },
+        {
+          "from": "nomba",
+          "to": "api"
+        },
+        {
+          "from": "api",
+          "to": "webhooks"
+        },
+        {
+          "from": "webhooks",
+          "to": "merchant"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "assettrack",
+    "title": "AssetTrack",
+    "summary": "Tamper-evident audit system for LASRRA Engineering",
+    "problem": "Without a shared record it is hard to prove who handed in a faulty device, what was found and what was returned. Engineering and the units it serves needed one record both sides can verify.",
+    "role": "Designed and built the system during my industrial attachment: complaints, a device register with asset tags, an append-only audit trail, two-party confirmation of each handover, role-based access and five reports with Excel and PDF export.",
+    "outcome": "Audit tables reject UPDATE, DELETE and TRUNCATE in PostgreSQL itself, so integrity does not depend on application code.",
+    "status": "completed",
+    "stack": ["Python", "FastAPI", "PostgreSQL", "React", "TypeScript", "Docker"],
+    "links": {
+      "github": "https://github.com/SODUSOLA/AssetTrack"
+    },
+    "startedAt": "2026-11",
+    "tracks": ["backend"],
+    "featured": true,
+    "featuredOrder": {
+      "backend": 3
+    }
+  },
+  {
+    "slug": "halocity",
+    "title": "HaloCity",
+    "summary": "Real-time smart-city incident management",
+    "problem": "Incident reporting and escalation for a simulated city has to coordinate three distinct roles (citizens, field mayors and a command center) on one live system.",
+    "role": "Full-stack. Designed the room-based WebSocket architecture (admin, zone, mayor and citizen channels), built the BullMQ escalation engine that auto-escalates unacknowledged incidents through tiered notifications, and the React/Leaflet frontend for live incident mapping.",
+    "outcome": "Reached Stage 3 at KingdomHack, with a fully working deployment.",
+    "status": "live",
+    "stack": [
+      "Node.js",
+      "Express",
+      "Prisma",
+      "PostgreSQL",
+      "Redis",
+      "BullMQ",
+      "Socket.IO",
+      "React",
+      "TypeScript",
+      "Leaflet",
+      "Recharts"
+    ],
+    "links": {
+      "github": "https://github.com/SODUSOLA/HaloCity",
+      "live": "https://halo-city.vercel.app"
+    },
+    "startedAt": "2026-06",
+    "tracks": ["backend"],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Citizen / Mayor / Command UI",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "api",
+          "label": "Express API",
+          "x": 260,
+          "y": 0
+        },
+        {
+          "id": "db",
+          "label": "PostgreSQL (Prisma)",
+          "x": 520,
+          "y": -90
+        },
+        {
+          "id": "queue",
+          "label": "BullMQ escalation engine",
+          "x": 520,
+          "y": 90
+        },
+        {
+          "id": "ws",
+          "label": "Socket.IO rooms",
+          "x": 260,
+          "y": 180
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "api"
+        },
+        {
+          "from": "api",
+          "to": "db"
+        },
+        {
+          "from": "api",
+          "to": "queue"
+        },
+        {
+          "from": "queue",
+          "to": "ws"
+        },
+        {
+          "from": "ws",
+          "to": "client"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "renewly",
+    "title": "Renewly",
+    "summary": "Get an email before your documents expire",
+    "problem": "Licences, insurance, registrations and permits lapse because nothing reminds you in time.",
+    "role": "Full-stack. A reminder engine that sends each reminder exactly once, even if jobs run many times or two workers collide, at 8am in each user's own timezone, with configurable offsets, an optional daily digest, renewal history and a guided first-run journey.",
+    "outcome": "A dashboard groups documents as expired, expiring soon or valid, with six-monthly spending reports.",
+    "status": "live",
+    "stack": ["FastAPI", "PostgreSQL", "Celery", "Redis", "Resend", "React", "TypeScript", "Vite"],
+    "links": {
+      "github": "https://github.com/SODUSOLA/Renewly",
+      "live": "https://renewly-pi.vercel.app"
+    },
+    "startedAt": "2026-07",
+    "tracks": ["backend"]
+  },
+  {
+    "slug": "insightflow",
+    "title": "InsightFlow",
+    "summary": "AI-powered business intelligence dashboard",
+    "problem": "Turning raw datasets into dashboards, insights and reports usually takes manual cleaning and analysis.",
+    "role": "Built a Streamlit platform that accepts CSV and Excel uploads and cleans them automatically (missing values, duplicates, outlier detection, data-type and memory optimisation), renders 10+ chart types including heatmaps, violin plots and bubble charts, and uses Gemini 2.0 Flash to detect KPIs and write insights for each visualisation.",
+    "outcome": "Exports polished HTML dashboard reports and live locally-served dashboards from any uploaded dataset.",
+    "status": "completed",
+    "stack": ["Python", "Streamlit", "Plotly", "Pandas", "NumPy", "Google Gemini 2.0 Flash"],
+    "links": {
+      "github": "https://github.com/SODUSOLA/InsightFlow"
+    },
+    "startedAt": "2025-08",
+    "tracks": ["data"],
+    "featured": true,
+    "featuredOrder": {
+      "data": 1
+    }
+  },
+  {
+    "slug": "expenseparser",
+    "title": "ExpenseParser",
+    "summary": "Automated bookkeeping: raw expense text to structured Excel",
+    "problem": "Expenses were being kept as raw text logs, which meant recalculating totals and keeping records by hand.",
+    "role": "Built a Python and Streamlit tool that uses regex parsing to detect item names, quantities and prices in free-text expense logs grouped by date, previews them in a table, and writes clean Excel records with auto-calculated subtotals and grand totals using Pandas and OpenPyXL.",
+    "outcome": "Deployed as a mobile-friendly web app on Render and used by two real clients to replace manual bookkeeping with a structured, auditable workflow.",
+    "status": "live",
+    "stack": ["Python", "Streamlit", "Pandas", "OpenPyXL", "Regex"],
+    "links": {
+      "github": "https://github.com/SODUSOLA/ExpenseParser",
+      "live": "https://expenseparser.onrender.com/"
+    },
+    "startedAt": "2025-09",
+    "tracks": ["data"],
+    "featured": true,
+    "featuredOrder": {
+      "data": 2
+    }
+  },
+  {
+    "slug": "housing-price-lekki",
+    "title": "Housing Price Analysis: Lekki, Lagos",
+    "summary": "Scraped listings and a regression model for Lekki property prices",
+    "problem": "Understanding what drives property prices in Lekki, Lagos.",
+    "role": "Scraped real estate listings from Nigeria Property Centre with BeautifulSoup (price, bedrooms, bathrooms, parking, location, agent), cleaned and deduplicated the data, removed unrealistic values, imputed missing fields and engineered location features, then built and evaluated a multiple linear regression model to predict prices.",
+    "outcome": "Documented end to end in a Jupyter notebook covering EDA, feature engineering, correlation analysis and model evaluation.",
+    "status": "completed",
+    "stack": [
+      "Python",
+      "BeautifulSoup",
+      "Pandas",
+      "Scikit-learn",
+      "Matplotlib",
+      "Seaborn",
+      "Jupyter"
+    ],
+    "links": {},
+    "tracks": ["data"],
+    "featured": true,
+    "featuredOrder": {
+      "data": 3
+    }
+  },
+  {
+    "slug": "ai-job-market-eda",
+    "title": "AI Job Market EDA",
+    "summary": "Exploratory analysis of 15,000 AI job postings",
+    "problem": "Exploring which factors relate to pay in the AI job market.",
+    "role": "Side project. Explored the structure of a public dataset of 15,000 AI-related job postings, computed descriptive statistics (mean, median, mode, standard deviation) and a correlation matrix across salary, experience, remote-work ratio and benefits, using Python and Pandas in a Jupyter notebook.",
+    "outcome": "Found years of experience to be strongly positively correlated with salary.",
+    "status": "completed",
+    "stack": ["Python", "Pandas", "Jupyter"],
+    "links": {
+      "github": "https://github.com/SODUSOLA/ai-job-market-EDA"
+    },
+    "startedAt": "2026-02",
+    "tracks": ["data"]
+  }
+]
