@@ -1,0 +1,25 @@
+# Local development database. NOT used in production (that is Neon).
+#   docker compose up -d          start Postgres on localhost:5432
+#   docker compose down           stop it (data is kept in the volume)
+#   docker compose down -v        stop and DELETE the data
+# Matching DATABASE_URL for apps/api/.env:
+#   postgres://portfolio:portfolio@localhost:5432/portfolio
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: portfolio
+      POSTGRES_PASSWORD: portfolio
+      POSTGRES_DB: portfolio
+    ports:
+      - '5432:5432'
+    volumes:
+      - portfolio-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U portfolio -d portfolio']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  portfolio-pgdata:
