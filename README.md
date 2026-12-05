@@ -4,7 +4,7 @@ A portfolio you can explore two ways, both fed by the same API. On tablets and d
 
 The canvas is inspired by whiteboard tools like Miro. The simple view follows the structure of the format based on Keep a Changelog and this project adheres to Semantic Versioning, with this site's own words and colours.
 
-**Live site:** [sodusola-dev.vercel.app](https://sodusola-dev.vercel.app/)
+**Live site:** [oluwasemilore-is-a.dev](https://oluwasemilore-is-a.dev/)
 
 **Author:** [Oluwasemilore Odusola](https://github.com/SODUSOLA) · [LinkedIn](https://linkedin.com/in/oluwasemilore-dev)
 
