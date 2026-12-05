@@ -39,6 +39,18 @@ const envSchema = z
       .default('false')
       .transform((value) => (value === 'true' ? 1 : value === 'false' ? 0 : Number(value))),
 
+    /**
+     * A header in which the host's edge network puts the visitor's address, e.g.
+     * `cf-connecting-ip` on Render. When set, it wins over the `TRUST_PROXY` hop count. Only set it
+     * if the edge ALWAYS overwrites that header: otherwise visitors can write their own address.
+     */
+    CLIENT_IP_HEADER: z
+      .string()
+      .trim()
+      .toLowerCase()
+      .regex(/^[a-z0-9-]+$/, 'CLIENT_IP_HEADER must be a header name such as cf-connecting-ip')
+      .optional(),
+
     DATABASE_URL: z.string().url().optional(),
     ADMIN_KEY: z.string().min(16, 'ADMIN_KEY must be at least 16 characters').optional(),
     TURNSTILE_SECRET: z.string().min(1).optional(),
