@@ -263,7 +263,10 @@ describe('<CanvasView>', () => {
   it("has the order ticket as the Kitchen's main content, with the games on the side", () => {
     renderCanvas();
     const kitchen = frame('The Kitchen');
-    expect(within(kitchen).getByRole('button', { name: 'Place order' })).toBeTruthy();
+    const placeOrder = within(kitchen).getByRole('button', { name: 'Place order' });
+    // It sits in a column that scrolls, so a long ticket can never hide it below the frame.
+    expect(within(kitchen).getByTestId('order-column').contains(placeOrder)).toBe(true);
+    expect(within(kitchen).getByTestId('order-column').className).toContain('overflow-y-auto');
     const aside = within(kitchen).getByRole('complementary', { name: 'While you wait' });
     expect(within(aside).getByRole('region', { name: 'Memory match' })).toBeTruthy();
     expect(within(aside).getByRole('region', { name: 'Tic-tac-toe' })).toBeTruthy();

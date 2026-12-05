@@ -88,7 +88,8 @@ export const SIZES = {
   blog: { width: 620, height: 640 },
   contact: { width: 620, height: 440 },
   guestbook: { width: 900, height: 1500 },
-  kitchen: { width: 1400, height: 1280 },
+  // Tall enough for the order ticket with the spam-check box (production only) and its errors.
+  kitchen: { width: 1400, height: 1480 },
 } as const;
 
 const PROJECT_GAP = 40;
