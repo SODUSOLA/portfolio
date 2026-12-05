@@ -5,6 +5,7 @@ import rateLimit from '@fastify/rate-limit';
 import type { Content } from '@portfolio/shared';
 import type { Env } from './config/env.js';
 import { createDb, type Db } from './db/client.js';
+import { addressFromHeader } from './lib/client-ip.js';
 import { createResendEmailSender, type EmailSender } from './lib/email.js';
 import { AppError, errorHandler, notFoundHandler } from './lib/errors.js';
 import {
@@ -62,6 +63,16 @@ export async function buildApp(env: Env, options: AppOptions = {}) {
     // junk payload is rejected before it is parsed.
     bodyLimit: 16 * 1024,
   });
+
+  // Where the host's edge names the visitor in a header, use that as `request.ip`, so the rate
+  // limits and the CAPTCHA check both see the visitor. Registered first, so it runs before them.
+  const ipHeader = env.CLIENT_IP_HEADER;
+  if (ipHeader) {
+    app.addHook('onRequest', async (request) => {
+      const ip = addressFromHeader(request.headers, ipHeader);
+      if (ip) Object.defineProperty(request, 'ip', { value: ip, configurable: true });
+    });
+  }
 
   // Security headers (spec §10).
   await app.register(helmet);

@@ -442,14 +442,18 @@ function KitchenNode() {
       <p className="text-lg">
         Got an idea? Pick your ingredients, place an order, and I&apos;ll get back to you.
       </p>
-      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_380px] gap-10">
-        {/* The main thing: the order ticket. */}
-        <OrderTicket
-          variant="canvas"
-          renderAvatar={(state) => (
-            <ChefAvatar state={state} variant="canvas" className="self-end" />
-          )}
-        />
+      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_380px] grid-rows-[minmax(0,1fr)] gap-10">
+        {/* The main thing: the order ticket. Frames have a fixed height, so if the ticket ever
+            outgrows it (long answers, errors, larger text) this column scrolls instead of cutting
+            off the "Place order" button. The padding keeps focus outlines from being clipped. */}
+        <div data-testid="order-column" className="nowheel -m-1 min-h-0 overflow-y-auto p-1">
+          <OrderTicket
+            variant="canvas"
+            renderAvatar={(state) => (
+              <ChefAvatar state={state} variant="canvas" className="self-end" />
+            )}
+          />
+        </div>
         {/* The side dish: the games, kept small and quiet. */}
         <aside aria-label="While you wait" className="flex flex-col gap-4">
           <h3 className="text-xl font-bold text-cv-muted">While you wait</h3>

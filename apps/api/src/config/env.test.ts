@@ -19,6 +19,15 @@ describe('loadEnv', () => {
     }
   });
 
+  it('reads CLIENT_IP_HEADER as a lower-case header name, off by default', () => {
+    expect(loadEnv({}).CLIENT_IP_HEADER).toBeUndefined();
+    expect(loadEnv({ CLIENT_IP_HEADER: '' }).CLIENT_IP_HEADER).toBeUndefined();
+    expect(loadEnv({ CLIENT_IP_HEADER: ' CF-Connecting-IP ' }).CLIENT_IP_HEADER).toBe(
+      'cf-connecting-ip',
+    );
+    expect(() => loadEnv({ CLIENT_IP_HEADER: 'not a header' })).toThrow(/CLIENT_IP_HEADER/);
+  });
+
   it('coerces PORT and normalises WEB_ORIGIN (strips path / trailing slash)', () => {
     const env = loadEnv({ PORT: '8080', WEB_ORIGIN: 'https://daniel.dev/' });
     expect(env.PORT).toBe(8080);

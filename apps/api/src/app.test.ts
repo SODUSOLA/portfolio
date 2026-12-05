@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { errorResponseSchema, healthResponseSchema } from '@portfolio/shared';
 import type { App } from './app.js';
 import { buildTestApp } from './test-utils.js';
@@ -111,6 +111,62 @@ describe('the visitor’s address, which the rate limits count', () => {
     };
     expect(await remaining('1.1.1.1')).toBe('99');
     expect(await remaining('2.2.2.2')).toBe('98');
+    await app.close();
+  });
+});
+
+describe('the visitor’s address from the edge’s header (CLIENT_IP_HEADER)', () => {
+  const env = { TRUST_PROXY: '1', CLIENT_IP_HEADER: 'cf-connecting-ip' };
+
+  /** One request arriving through a proxy that differs from request to request. */
+  async function remaining(app: App, headers: Record<string, string>, proxy: string) {
+    const res = await app.inject({
+      method: 'GET',
+      url: '/v1/profile',
+      remoteAddress: '10.0.0.1',
+      headers: { 'x-forwarded-for': proxy, ...headers },
+    });
+    return res.headers['x-ratelimit-remaining'];
+  }
+
+  it('counts one visitor once, whichever proxy the request came through', async () => {
+    const { app } = await buildTestApp({ env });
+    await app.ready();
+    const visitor = { 'cf-connecting-ip': '203.0.113.7' };
+    expect(await remaining(app, visitor, '198.51.100.1')).toBe('99');
+    expect(await remaining(app, visitor, '198.51.100.2')).toBe('98');
+    // Another visitor behind the same proxy has their own count.
+    expect(await remaining(app, { 'cf-connecting-ip': '203.0.113.8' }, '198.51.100.2')).toBe('99');
+    await app.close();
+  });
+
+  it('falls back to the proxy count when the header is missing or is not one address', async () => {
+    const { app } = await buildTestApp({ env });
+    await app.ready();
+    expect(await remaining(app, {}, '198.51.100.1')).toBe('99');
+    expect(await remaining(app, { 'cf-connecting-ip': 'nonsense' }, '198.51.100.1')).toBe('98');
+    await app.close();
+  });
+
+  it('ignores the header unless it is configured', async () => {
+    const { app } = await buildTestApp({ env: { TRUST_PROXY: '1' } });
+    await app.ready();
+    expect(await remaining(app, { 'cf-connecting-ip': '1.1.1.1' }, '198.51.100.1')).toBe('99');
+    expect(await remaining(app, { 'cf-connecting-ip': '2.2.2.2' }, '198.51.100.1')).toBe('98');
+    await app.close();
+  });
+
+  it('gives the same address to the CAPTCHA check', async () => {
+    const verify = vi.fn(async () => true);
+    const { app } = await buildTestApp({ env, turnstile: { verify } });
+    await app.ready();
+    await app.inject({
+      method: 'POST',
+      url: '/v1/guestbook',
+      headers: { 'cf-connecting-ip': '203.0.113.7' },
+      payload: { name: 'Ada', message: 'Hello there', website: '', turnstileToken: 'token' },
+    });
+    expect(verify).toHaveBeenCalledWith('token', '203.0.113.7');
     await app.close();
   });
 });
